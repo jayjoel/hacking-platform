@@ -1,0 +1,15 @@
+{
+    "dorks": [
+        "site:TARGET_DOMAIN intitle:index.of",
+        "site:TARGET_DOMAIN \"admin\"",
+        "site:TARGET_DOMAIN \"password\"",
+        "site:TARGET_DOMAIN \"login\"",
+        "site:TARGET_DOMAIN \"config\"",
+        "site:TARGET_DOMAIN \"database\"",
+        "site:TARGET_DOMAIN \"error\"",
+        "site:TARGET_DOMAIN \"backup\"",
+        "site:TARGET_DOMAIN ext:sql",
+        "site:TARGET_DOMAIN ext:xml",
+        "site:TARGET_DOMAIN ext:json"
+    ]
+}

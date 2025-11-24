@@ -1,0 +1,7 @@
+shodan
+censys
+requests
+pandas
+openai
+python-whois
+transformers

@@ -1,0 +1,4 @@
+scanme.nmap.org
+hackthissite.org
+testphp.vulnweb.com
+demo.owasp-juice.shop

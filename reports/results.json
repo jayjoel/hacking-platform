@@ -1,0 +1,53 @@
+{
+    "target": "hackthissite.org",
+    "osint": {
+        "shodan": {
+            "error": "Shodan query failed",
+            "details": "Invalid API key"
+        },
+        "censys": {
+            "code": 401,
+            "status": "Unauthorized",
+            "error": "You must authenticate with a valid API ID and secret."
+        },
+        "fallback_scan": {
+            "nmap_fallback": "Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-11-24 11:19 EAT\nNmap scan report for hackthissite.org (137.74.187.104)\nHost is up (0.17s latency).\nOther addresses for hackthissite.org (not scanned): 137.74.187.102 137.74.187.100 137.74.187.103 137.74.187.101\n\nPORT     STATE    SERVICE\n21/tcp   filtered ftp\n22/tcp   closed   ssh\n23/tcp   filtered telnet\n25/tcp   filtered smtp\n53/tcp   filtered domain\n80/tcp   open     http\n110/tcp  filtered pop3\n111/tcp  filtered rpcbind\n135/tcp  filtered msrpc\n139/tcp  filtered netbios-ssn\n143/tcp  filtered imap\n443/tcp  open     https\n445/tcp  filtered microsoft-ds\n993/tcp  filtered imaps\n995/tcp  filtered pop3s\n1723/tcp filtered pptp\n3306/tcp filtered mysql\n3389/tcp filtered ms-wbt-server\n5900/tcp filtered vnc\n8080/tcp filtered http-proxy\n\nNmap done: 1 IP address (1 host up) scanned in 6.68 seconds\n"
+        },
+        "google_dorks": [],
+        "darkweb": []
+    },
+    "correlated": [
+        {
+            "port": 80,
+            "product": "http",
+            "calculated_risk": 5
+        },
+        {
+            "port": 443,
+            "product": "https",
+            "calculated_risk": 5
+        }
+    ],
+    "verification": [
+        {
+            "80": "Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-11-24 11:19 EAT\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.00062s latency).\n\nPORT   STATE SERVICE VERSION\n80/tcp open  http    Apache httpd 2.4.58 ((Ubuntu))\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 6.41 seconds\n"
+        },
+        {
+            "443": "Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-11-24 11:19 EAT\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.00014s latency).\n\nPORT    STATE  SERVICE VERSION\n443/tcp closed https\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 0.20 seconds\n"
+        }
+    ],
+    "ai_results": [
+        {
+            "port": 80,
+            "risk_score": 5,
+            "ai_explanation": "Port 80 shows a risk score of 5. If exploitable, an attacker might abuse weak configurations. Pseudo-code concept: check for service version \u2192 send malformed input \u2192 observe crash (non-executable).",
+            "remediation": "Apply patches, enforce strong authentication, disable unused services, and implement firewall rules to restrict port exposure."
+        },
+        {
+            "port": 443,
+            "risk_score": 5,
+            "ai_explanation": "Port 443 shows a risk score of 5. If exploitable, an attacker might abuse weak configurations. Pseudo-code concept: check for service version \u2192 send malformed input \u2192 observe crash (non-executable).",
+            "remediation": "Apply patches, enforce strong authentication, disable unused services, and implement firewall rules to restrict port exposure."
+        }
+    ]
+}
